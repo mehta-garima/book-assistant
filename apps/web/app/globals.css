@@ -1,0 +1,66 @@
+:root {
+  --bg: #1b2420;
+  --surface: #24302b;
+  --surface-raised: #2c3a33;
+  --text-primary: #ede6d3;
+  --text-secondary: #a9b0a3;
+  --text-muted: #798079;
+  --accent: #c9a66b;
+  --accent-strong: #e0b97d;
+  --user-bubble: #3f5b4e;
+  --assistant-bubble: #2a3a33;
+  --border: rgba(237, 230, 211, 0.12);
+  --border-strong: rgba(237, 230, 211, 0.22);
+  --radius: 10px;
+
+  --spine-1: #7b2d3b;
+  --spine-2: #2f6b5e;
+  --spine-3: #b98a2e;
+  --spine-4: #3a4a78;
+  --spine-5: #a85c32;
+  --spine-6: #5c6b32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent-strong);
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #1b2420;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
