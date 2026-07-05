@@ -33,8 +33,8 @@ export interface AgentResult {
  * than replaying stale results.
  */
 export async function runAgent(
-    userMessage: string,
-    history: ChatHistoryTurn[] = []
+  userMessage: string,
+  history: ChatHistoryTurn[] = []
 ): Promise<AgentResult> {
   const contents: Content[] = [
     ...history.map((turn) => ({ role: turn.role, parts: [{ text: turn.text }] })),
@@ -94,7 +94,7 @@ export async function runAgent(
 
   return {
     reply:
-        "I searched a few times but couldn't settle on a final answer -- could you narrow down what you're looking for?",
+      "I searched a few times but couldn't settle on a final answer -- could you narrow down what you're looking for?",
     books: collectedBooks,
   };
 }

@@ -7,14 +7,14 @@ export const chatRouter = Router();
 const chatRequestSchema = z.object({
   message: z.string().min(1, "message must not be empty").max(2000),
   history: z
-      .array(
-          z.object({
-            role: z.enum(["user", "model"]),
-            text: z.string(),
-          })
-      )
-      .max(40) // roughly 20 turns back and forth -- keeps token usage bounded
-      .optional(),
+    .array(
+      z.object({
+        role: z.enum(["user", "model"]),
+        text: z.string(),
+      })
+    )
+    .max(40) // roughly 20 turns back and forth -- keeps token usage bounded
+    .optional(),
 });
 
 chatRouter.post("/", async (req: Request, res: Response) => {
